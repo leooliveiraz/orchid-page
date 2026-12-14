@@ -81,12 +81,47 @@ export default function Hero() {
 
         <figure className="relative min-w-0">
           <div className="overflow-hidden rounded-[12px] border border-line-strong bg-surface shadow-[0_32px_80px_-32px_rgba(0,0,0,0.85)]">
-            <div className="flex items-center justify-between gap-3 border-b border-line bg-surface-2 px-4 py-2.5">
-              <div className="flex items-center gap-2 font-mono text-xs text-muted">
-                <span className="h-2 w-2 rounded-full bg-accent" aria-hidden="true" />
-                graph · main
+            <div
+              aria-hidden="true"
+              className="flex items-center justify-between gap-3 border-b border-line bg-surface-2 px-3.5 py-2.5"
+            >
+              <div className="flex min-w-0 items-center gap-3">
+                <div className="flex shrink-0 items-center gap-1.5">
+                  <span className="h-2.5 w-2.5 rounded-full bg-danger" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-warning" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-success" />
+                </div>
+                <span className="h-4 w-px shrink-0 bg-line" />
+                <img
+                  src="/images/logo-128.png"
+                  alt=""
+                  width={16}
+                  height={16}
+                  className="h-4 w-4 shrink-0 rounded-[3px]"
+                />
+                <span className="shrink-0 text-xs font-semibold text-ink">Orchid Git</span>
+                <span className="hidden truncate font-mono text-xs text-muted sm:inline">
+                  — meu-projeto-incrivel
+                </span>
               </div>
-              <span className="font-mono text-xs text-muted">Orchid Git</span>
+              <span className="flex shrink-0 items-center gap-1.5 rounded-[4px] border border-line bg-surface px-2 py-0.5 font-mono text-[11px] text-ink">
+                <svg
+                  viewBox="0 0 24 24"
+                  className="h-3 w-3 text-accent"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth={2}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="6" cy="5" r="2" />
+                  <circle cx="6" cy="19" r="2" />
+                  <circle cx="18" cy="8" r="2" />
+                  <path d="M6 7v10M18 10c0 4-4 5-10 5" />
+                </svg>
+                main
+              </span>
             </div>
             <picture>
               <source
@@ -106,7 +141,7 @@ export default function Hero() {
             </picture>
           </div>
           <figcaption className="mt-3 font-mono text-xs text-muted">
-            captura real do app · repositório de demonstração
+            captura real do app · grafo de commits · repositório de demonstração
           </figcaption>
         </figure>
       </div>

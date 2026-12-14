@@ -278,10 +278,13 @@ filled orchid CTA `Baixar grátis`. Mobile uses a 36px bordered toggle that
 opens a full-width surface panel; Escape and route changes close it.
 
 ### Hero window and screenshot lightbox
-Hero window: 12px radius, 1px `Line Strong`, `Surface 2` title bar with an
-orchid status dot and mono label `graph · main`; the real screenshot fills the
-body, with the caption `captura real do app · repositório de demonstração` in
-mono below. The lightbox portals to `document.body`, marks `#root` inert, traps
+Hero window: 12px radius, 1px `Line Strong`, `Surface 2` title bar marked
+decorative (`aria-hidden`) with three window controls using the status tokens
+(danger #f87171, warning #fbbf24, success #4ade80), a 1px divider,
+logo mark + `Orchid Git` + mono repo name (hidden below 640px), and a branch
+chip with orchid branch glyph + `main`; the real screenshot fills the body,
+with the caption `captura real do app · grafo de commits · repositório de
+demonstração` in mono below. The lightbox portals to `document.body`, marks `#root` inert, traps
 Tab, focuses the close button on open, supports Escape/Arrow keys, restores
 focus on close, and labels the dialog with the visible title and description.
 
