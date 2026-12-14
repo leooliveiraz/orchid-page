@@ -29,12 +29,14 @@ export default function Hero() {
       <div className="mx-auto grid w-full max-w-[1200px] items-center gap-12 px-5 pb-14 sm:px-8 sm:pb-16 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.18fr)] lg:gap-10 lg:pb-20">
         <div className="min-w-0">
           <h1 className="max-w-[13ch] text-balance text-[2.5rem] font-black leading-[1.05] tracking-[-0.03em] text-ink sm:text-[3.25rem] lg:text-[3.55rem]">
-            Enxergue o Git. Sem decorar comandos.
+            O Git faz sentido quando você pode ver.
           </h1>
           <p className="mt-6 max-w-[50ch] text-pretty text-base leading-relaxed text-muted sm:text-[17px]">
-            Orchid Git é um cliente Git desktop e local-first: grafo de branches,
-            alterações e histórico lado a lado, com rebase interativo, cherry-pick em
-            lote e conflitos em 3 painéis. Grátis, sem conta e funciona offline.
+            Cansado de brigar com o terminal? O Orchid Git transforma commits, merges,
+            rebases e cherry-picks em uma experiência visual, simples e intuitiva.{" "}
+            <strong className="font-medium text-ink">
+              Menos comandos. Mais foco no que realmente importa.
+            </strong>
           </p>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">

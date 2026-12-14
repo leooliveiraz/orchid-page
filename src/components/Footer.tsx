@@ -52,8 +52,10 @@ export default function Footer() {
               </span>
             </Link>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted">
-              Cliente Git desktop e local-first. Grafo, rebase, cherry-pick e conflitos
-              numa janela só.
+              Git, do jeito que deveria ser.
+              <br />
+              Uma experiência visual e simples para commits, merges, rebase, cherry-picks
+              e muito mais.
             </p>
             <div className="mt-5 flex items-center gap-4">
               <a
@@ -100,7 +102,7 @@ export default function Footer() {
 
         <div className="mt-12 flex flex-col justify-between gap-2 border-t border-line pt-6 text-xs text-muted sm:flex-row">
           <p>© {new Date().getFullYear()} Orchid Git.</p>
-          <p className="font-mono">feito por um dev, para devs · pt-BR</p>
+          <p>Feito com 💜 de dev, para dev.</p>
         </div>
       </div>
     </footer>
