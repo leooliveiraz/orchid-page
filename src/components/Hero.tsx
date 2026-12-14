@@ -68,7 +68,12 @@ export default function Hero() {
           <p className="mt-3 font-mono text-xs text-muted">{primaryDetail}</p>
 
           <ul className="mt-8 flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted">
-            {["Grátis, sem conta", "Local-first, funciona offline", "Windows e Linux"].map(
+            {[
+              "Windows & Linux",
+              "Rebase interativo",
+              "Cherry-pick múltiplo",
+              "100% gratuito",
+            ].map(
               (item) => (
                 <li key={item} className="flex items-center gap-1.5">
                   <Check className="h-3.5 w-3.5 text-accent" />
