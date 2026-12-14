@@ -1,23 +1,26 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { scrollToId } from "../utils/scroll";
+import { Close, Menu } from "./Glyphs";
 
 const links = [
   { label: "Recursos", to: "/#recursos" },
-  { label: "Fluxo de trabalho", to: "/#fluxo" },
-  { label: "Por que Orchid", to: "/#comparativo" },
+  { label: "Fluxo", to: "/#fluxo" },
+  { label: "Por dentro", to: "/#telas" },
   { label: "Download", to: "/#download" },
 ];
 
 const pageLinks = [{ label: "Sobre", to: "/sobre" }];
 
-function OrchidMark({ className = "h-10 w-10" }: { className?: string }) {
+function OrchidMark({ className = "h-8 w-8" }: { className?: string }) {
   return (
-    <div
-      className={`relative flex items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br from-fuchsia-500 via-purple-500 to-indigo-600 p-1.5 shadow-lg shadow-fuchsia-500/30 ${className}`}
-    >
-      <img src="/images/logo-128.png" alt="Orchid Git" className="h-full w-full object-cover" />
-    </div>
+    <img
+      src="/images/logo-128.png"
+      alt=""
+      width={32}
+      height={32}
+      className={`${className} rounded-[6px]`}
+    />
   );
 }
 
@@ -28,11 +31,12 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("");
   const [progress, setProgress] = useState(0);
+  const toggleRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const onScroll = () => {
       const scrollY = window.scrollY;
-      setScrolled(scrollY > 12);
+      setScrolled(scrollY > 8);
 
       const max = document.documentElement.scrollHeight - window.innerHeight;
       setProgress(max > 0 ? Math.min(1, scrollY / max) : 0);
@@ -53,7 +57,11 @@ export default function Navbar() {
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
   }, [onHome]);
 
   useEffect(() => {
@@ -63,6 +71,22 @@ export default function Navbar() {
     };
   }, [open]);
 
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        toggleRef.current?.focus();
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open]);
+
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
+
   const handleNav = (to: string) => {
     setOpen(false);
     const id = to.split("#")[1];
@@ -71,87 +95,103 @@ export default function Navbar() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? "bg-black/70 backdrop-blur-xl border-b border-white/10"
-          : "bg-transparent border-b border-transparent"
+      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-200 ${
+        scrolled || open
+          ? "border-b border-line bg-canvas"
+          : "border-b border-transparent bg-transparent"
       }`}
     >
       <div
-        className="absolute inset-x-0 top-0 h-0.5 origin-left bg-gradient-to-r from-fuchsia-500 via-purple-500 to-indigo-500"
+        className="absolute inset-x-0 top-0 h-0.5 origin-left bg-accent"
         style={{ transform: `scaleX(${progress})` }}
         aria-hidden="true"
       />
-      <nav aria-label="Navegação principal" className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 lg:px-8">
-        <Link to="/" className="flex items-center gap-3" onClick={() => handleNav("/#top")} data-analytics="nav_logo">
+      <nav
+        aria-label="Navegação principal"
+        className="mx-auto flex h-16 w-full max-w-[1200px] items-center justify-between px-5 sm:px-8"
+      >
+        <Link
+          to="/"
+          className="flex items-center gap-2.5"
+          onClick={() => handleNav("/#top")}
+          data-analytics="nav_logo"
+        >
           <OrchidMark />
-          <span className="text-lg font-extrabold tracking-tight text-white">
-            Orchid <span className="text-fuchsia-400">Git</span>
+          <span className="text-[17px] font-bold tracking-[-0.01em] text-ink">
+            Orchid <span className="text-accent">Git</span>
           </span>
         </Link>
 
-        <div className="hidden items-center gap-8 lg:flex">
-          {links.map((link) => (
-            <Link
-              key={link.to}
-              to={link.to}
-              onClick={() => handleNav(link.to)}
-              aria-current={active === link.to ? "true" : undefined}
-              data-analytics={`nav_${link.to.split("#")[1]}`}
-              className={`text-sm font-medium transition ${
-                active === link.to ? "text-white" : "text-zinc-400 hover:text-white"
-              }`}
-            >
-              {link.label}
-            </Link>
-          ))}
+        <div className="hidden items-center gap-7 lg:flex">
+          {links.map((link) => {
+            const isActive = active === link.to;
+            return (
+              <Link
+                key={link.to}
+                to={link.to}
+                onClick={() => handleNav(link.to)}
+                aria-current={isActive ? "true" : undefined}
+                data-analytics={`nav_${link.to.split("#")[1]}`}
+                className={`relative py-1 text-sm transition-colors ${
+                  isActive ? "text-ink" : "text-muted hover:text-ink"
+                }`}
+              >
+                {link.label}
+                {isActive && (
+                  <span className="absolute inset-x-0 -bottom-0.5 h-0.5 bg-accent" />
+                )}
+              </Link>
+            );
+          })}
           {pageLinks.map((link) => (
             <Link
               key={link.to}
               to={link.to}
               aria-current={pathname === link.to ? "page" : undefined}
               data-analytics={`nav_${link.to.replace(/\//g, "")}`}
-              className={`text-sm font-medium transition ${
-                pathname === link.to ? "text-white" : "text-zinc-400 hover:text-white"
+              className={`relative py-1 text-sm transition-colors ${
+                pathname === link.to ? "text-ink" : "text-muted hover:text-ink"
               }`}
             >
               {link.label}
+              {pathname === link.to && (
+                <span className="absolute inset-x-0 -bottom-0.5 h-0.5 bg-accent" />
+              )}
             </Link>
           ))}
         </div>
 
-        <div className="hidden items-center gap-3 lg:flex">
+        <div className="hidden items-center lg:flex">
           <Link
             to="/#download"
             onClick={() => handleNav("/#download")}
             data-analytics="nav_cta_download"
-            className="rounded-full bg-gradient-to-r from-fuchsia-500 to-purple-600 px-5 py-2 text-sm font-semibold text-white shadow-lg shadow-fuchsia-500/25 transition hover:shadow-fuchsia-500/40 hover:brightness-110"
+            className="inline-flex h-9 items-center rounded-[6px] bg-accent px-4 text-sm font-medium text-accent-ink transition-colors hover:bg-accent-strong"
           >
             Baixar grátis
           </Link>
         </div>
 
         <button
+          ref={toggleRef}
+          type="button"
           onClick={() => setOpen((v) => !v)}
           data-analytics="nav_mobile_toggle"
-          className="flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 text-white lg:hidden"
+          className="flex h-9 w-9 items-center justify-center rounded-[6px] border border-line-strong bg-surface text-ink transition-colors hover:bg-surface-2 lg:hidden"
           aria-label={open ? "Fechar menu" : "Abrir menu"}
           aria-expanded={open}
           aria-controls="mobile-menu"
         >
-          <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={2}>
-            {open ? (
-              <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-            ) : (
-              <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-            )}
-          </svg>
+          {open ? <Close className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
       </nav>
 
       {open && (
-        <div id="mobile-menu" className="border-t border-white/10 bg-black/95 px-6 py-4 lg:hidden">
-          <div className="flex flex-col gap-4">
+        <div
+          id="mobile-menu"
+          className="menu-enter border-t border-line bg-surface lg:hidden"
+        >
+          <div className="mx-auto flex w-full max-w-[1200px] flex-col px-5 py-3 sm:px-8">
             {links.map((link) => (
               <Link
                 key={link.to}
@@ -159,8 +199,8 @@ export default function Navbar() {
                 onClick={() => handleNav(link.to)}
                 aria-current={active === link.to ? "true" : undefined}
                 data-analytics={`nav_${link.to.split("#")[1]}`}
-                className={`text-sm font-medium ${
-                  active === link.to ? "text-white" : "text-zinc-300 hover:text-white"
+                className={`border-b border-line py-3 text-sm ${
+                  active === link.to ? "text-ink" : "text-muted hover:text-ink"
                 }`}
               >
                 {link.label}
@@ -173,8 +213,8 @@ export default function Navbar() {
                 onClick={() => setOpen(false)}
                 aria-current={pathname === link.to ? "page" : undefined}
                 data-analytics={`nav_${link.to.replace(/\//g, "")}`}
-                className={`text-sm font-medium ${
-                  pathname === link.to ? "text-white" : "text-zinc-300 hover:text-white"
+                className={`border-b border-line py-3 text-sm ${
+                  pathname === link.to ? "text-ink" : "text-muted hover:text-ink"
                 }`}
               >
                 {link.label}
@@ -184,7 +224,7 @@ export default function Navbar() {
               to="/#download"
               onClick={() => handleNav("/#download")}
               data-analytics="nav_cta_download"
-              className="mt-2 rounded-full bg-gradient-to-r from-fuchsia-500 to-purple-600 px-5 py-2.5 text-center text-sm font-semibold text-white"
+              className="mt-4 inline-flex h-10 items-center justify-center rounded-[6px] bg-accent px-4 text-sm font-medium text-accent-ink transition-colors hover:bg-accent-strong"
             >
               Baixar grátis
             </Link>

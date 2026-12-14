@@ -1,11 +1,11 @@
 {
   "name": "Orchid Git",
   "short_name": "Orchid Git",
-  "description": "Orchid Git é o cliente Git visual e elegante para acelerar seu fluxo de trabalho: commits, merges, rebase interativo, cherry-pick múltiplo e muito mais.",
+  "description": "Cliente Git desktop e local-first com grafo de commits, rebase interativo, cherry-pick em lote e conflitos em 3 painéis. Grátis, sem conta e funciona offline.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#08070b",
-  "theme_color": "#08070b",
+  "background_color": "#111015",
+  "theme_color": "#111015",
   "icons": [
     {
       "src": "/images/icon-192.png",

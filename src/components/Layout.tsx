@@ -24,7 +24,7 @@ function ScrollManager() {
 
 export default function Layout() {
   return (
-    <div className="min-h-screen bg-[#08070b] text-white antialiased selection:bg-fuchsia-500/30">
+    <div className="min-h-screen bg-canvas text-ink antialiased">
       <ScrollManager />
       <SectionTracker />
       <Navbar />

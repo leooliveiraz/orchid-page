@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-14T00:00:00.000Z",
+  "title": "Design System: Orchid Git Landing",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "Orchid",
+        "canonical": "#a78bfa",
+        "tonalRamp": ["#1c1630", "#2a2440", "#4b3a8f", "#6d55c9", "#a78bfa", "#c4b5fd", "#ddd3fe", "#f1ecff"]
+      },
+      "primary-strong": {
+        "role": "primary-hover",
+        "displayName": "Orchid Bright",
+        "canonical": "#c4b5fd"
+      },
+      "primary-soft": {
+        "role": "primary-soft",
+        "displayName": "Orchid Soft",
+        "canonical": "#2a2440"
+      },
+      "primary-ink": {
+        "role": "on-primary",
+        "displayName": "Orchid Ink",
+        "canonical": "#141118"
+      },
+      "canvas": {
+        "role": "neutral-bg",
+        "displayName": "Ink Canvas",
+        "canonical": "#111015",
+        "tonalRamp": ["#0b0a0e", "#111015", "#1a181f", "#211e27", "#2a262f", "#3b3647", "#837d90", "#edeaf2"]
+      },
+      "surface": {
+        "role": "neutral-surface",
+        "displayName": "Workbench Surface",
+        "canonical": "#1a181f"
+      },
+      "surface-2": {
+        "role": "neutral-surface",
+        "displayName": "Workbench Surface 2",
+        "canonical": "#211e27"
+      },
+      "surface-3": {
+        "role": "neutral-surface",
+        "displayName": "Workbench Surface 3",
+        "canonical": "#2a262f"
+      },
+      "ink": {
+        "role": "neutral-text",
+        "displayName": "Warm Ink",
+        "canonical": "#edeaf2"
+      },
+      "muted": {
+        "role": "neutral-text-muted",
+        "displayName": "Muted Lavender Gray",
+        "canonical": "#a8a3b5"
+      },
+      "faint": {
+        "role": "neutral-text-faint",
+        "displayName": "Faint Rule Gray",
+        "canonical": "#837d90"
+      },
+      "line": {
+        "role": "neutral-border",
+        "displayName": "Hairline",
+        "canonical": "#2d2a35"
+      },
+      "line-strong": {
+        "role": "neutral-border-strong",
+        "displayName": "Hairline Strong",
+        "canonical": "#3b3647"
+      },
+      "success": { "role": "status", "displayName": "Success", "canonical": "#4ade80" },
+      "warning": { "role": "status", "displayName": "Warning", "canonical": "#fbbf24" },
+      "danger": { "role": "status", "displayName": "Danger", "canonical": "#f87171" },
+      "info": { "role": "status", "displayName": "Info", "canonical": "#7dd3fc" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Hero headline only, Roboto 900, clamped 2.5rem to 3.55rem." },
+      "headline": { "displayName": "Headline", "purpose": "Section titles, Roboto 700." },
+      "title": { "displayName": "Title", "purpose": "Active workflow and panel titles, Roboto 700." },
+      "body": { "displayName": "Body", "purpose": "Paragraphs and descriptions, Roboto 400, 50-68ch measure." },
+      "label": { "displayName": "Label", "purpose": "Data labels and table headers, 11px uppercase tracked." },
+      "code": { "displayName": "Code", "purpose": "Terminal commands, versions, counts, slugs and code, Fira Code." }
+    },
+    "shadows": [
+      { "name": "window-frame", "value": "0 32px 80px -32px rgba(0, 0, 0, 0.85)", "purpose": "Hero app window and OG image frame." },
+      { "name": "overlay", "value": "0 20px 50px -12px rgba(0, 0, 0, 0.7)", "purpose": "Consent banner floating above the page." },
+      { "name": "back-to-top", "value": "0 8px 24px rgba(0, 0, 0, 0.45)", "purpose": "Back-to-top button when visible." }
+    ],
+    "motion": [
+      { "name": "panel-enter", "value": "160ms ease-out, opacity 0->1 + translateY(4px)->0", "purpose": "Workflow tab panel change." },
+      { "name": "overlay-enter", "value": "160ms ease-out, opacity 0->1", "purpose": "Screenshot lightbox appearance." },
+      { "name": "menu-enter", "value": "140ms ease-out, opacity 0->1 + translateY(-4px)->0", "purpose": "Mobile navigation panel." },
+      { "name": "color-transition", "value": "150ms ease", "purpose": "Hover and focus color changes on controls." },
+      { "name": "reduced-motion", "value": "prefers-reduced-motion: reduce collapses all animation/transition durations to 0.01ms and scroll-behavior to auto", "purpose": "Accessibility floor." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Orchid-filled primary action such as the hero download or nav CTA.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#download\">Baixar para Windows</a>",
+      "css": ".ds-btn-primary { display: inline-flex; height: 48px; align-items: center; justify-content: center; padding: 0 24px; border-radius: 6px; background: #a78bfa; color: #141118; font-family: Roboto, system-ui, sans-serif; font-size: 16px; font-weight: 500; text-decoration: none; transition: background-color 150ms ease; } .ds-btn-primary:hover { background: #c4b5fd; } .ds-btn-primary:focus-visible { outline: 2px solid #a78bfa; outline-offset: 2px; } .ds-btn-primary:active { background: #c4b5fd; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Outlined surface button for secondary actions such as viewing the interface.",
+      "html": "<a class=\"ds-btn-secondary\" href=\"#telas\">Ver a interface</a>",
+      "css": ".ds-btn-secondary { display: inline-flex; height: 48px; align-items: center; justify-content: center; padding: 0 20px; border-radius: 6px; border: 1px solid #3b3647; background: #1a181f; color: #edeaf2; font-family: Roboto, system-ui, sans-serif; font-size: 16px; font-weight: 500; text-decoration: none; transition: border-color 150ms ease, background-color 150ms ease; } .ds-btn-secondary:hover { border-color: rgba(167, 139, 250, 0.6); background: #211e27; } .ds-btn-secondary:focus-visible { outline: 2px solid #a78bfa; outline-offset: 2px; } .ds-btn-secondary:active { background: #2a262f; }"
+    },
+    {
+      "name": "Navbar CTA",
+      "kind": "button",
+      "refersTo": "button-nav-cta",
+      "description": "Compact filled download button in the fixed header.",
+      "html": "<a class=\"ds-btn-nav\" href=\"#download\">Baixar grátis</a>",
+      "css": ".ds-btn-nav { display: inline-flex; height: 36px; align-items: center; padding: 0 16px; border-radius: 6px; background: #a78bfa; color: #141118; font-family: Roboto, system-ui, sans-serif; font-size: 14px; font-weight: 500; text-decoration: none; transition: background-color 150ms ease; } .ds-btn-nav:hover { background: #c4b5fd; } .ds-btn-nav:focus-visible { outline: 2px solid #a78bfa; outline-offset: 2px; } .ds-btn-nav:active { background: #c4b5fd; }"
+    },
+    {
+      "name": "Surface Card",
+      "kind": "card",
+      "refersTo": "card-surface",
+      "description": "Flat bordered card for screenshots and donation panel.",
+      "html": "<div class=\"ds-card\"><p class=\"ds-card-title\">Alterações e staging</p><p class=\"ds-card-body\">Stage, unstage e commit com um clique.</p></div>",
+      "css": ".ds-card { border: 1px solid #2d2a35; border-radius: 8px; background: #1a181f; padding: 24px; color: #edeaf2; font-family: Roboto, system-ui, sans-serif; } .ds-card-title { margin: 0; font-size: 14px; font-weight: 700; color: #edeaf2; } .ds-card-body { margin: 4px 0 0; font-size: 13px; line-height: 1.6; color: #a8a3b5; }"
+    },
+    {
+      "name": "Workflow Tab (Active)",
+      "kind": "nav",
+      "refersTo": "tab-active",
+      "description": "Selected tab with orchid bottom indicator in the workflow section.",
+      "html": "<button class=\"ds-tab ds-tab-active\" role=\"tab\" aria-selected=\"true\">Sincronizar</button>",
+      "css": ".ds-tab { margin-bottom: -1px; border: 0; border-bottom: 2px solid transparent; background: transparent; padding: 10px 12px; font-family: Roboto, system-ui, sans-serif; font-size: 13px; font-weight: 500; color: #a8a3b5; cursor: pointer; transition: color 150ms ease; } .ds-tab-active { border-bottom-color: #a78bfa; color: #edeaf2; } .ds-tab:hover { color: #edeaf2; } .ds-tab:focus-visible { outline: 2px solid #a78bfa; outline-offset: 2px; }"
+    },
+    {
+      "name": "Installer Row (Recommended)",
+      "kind": "card",
+      "refersTo": "install-row-recommended",
+      "description": "Recommended platform installer link with orchid-soft fill and chip.",
+      "html": "<a class=\"ds-install\" href=\"#\"><span class=\"ds-install-icon\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 5v14M6 13l6 6 6-6\"/></svg></span><span class=\"ds-install-copy\"><span class=\"ds-install-name\">Windows <span class=\"ds-chip\">Para você</span></span><span class=\"ds-install-detail\">.exe · instalador</span></span></a>",
+      "css": ".ds-install { display: flex; align-items: center; gap: 16px; border: 1px solid #a78bfa; border-radius: 8px; background: #2a2440; padding: 16px; color: #edeaf2; font-family: Roboto, system-ui, sans-serif; text-decoration: none; } .ds-install:hover { border-color: #c4b5fd; } .ds-install:focus-visible { outline: 2px solid #a78bfa; outline-offset: 2px; } .ds-install-icon { display: inline-flex; color: #edeaf2; } .ds-install-copy { display: flex; flex: 1; flex-direction: column; min-width: 0; } .ds-install-name { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; } .ds-chip { border: 1px solid rgba(167, 139, 250, 0.4); border-radius: 4px; padding: 2px 6px; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #a78bfa; } .ds-install-detail { margin-top: 2px; font-size: 13px; color: #a8a3b5; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Workbench Window",
+    "overview": "The landing page is the same instrument as the app, opened onto the web. It borrows the Orchid Workbench system documented in ../Orchid-Git/DESIGN.md: cool ink surfaces, flat 1px rules, muted data labels, and a single orchid accent reserved for action, selection and focus. The real app window is the hero image, framed like a window on a workbench instead of floating over neon glow.\n\nThe previous identity — purple/fuchsia gradients, glow blobs, twinkling stars, emoji icons and gradient text — is the explicit anti-reference. Nothing on this site should compete with the app screenshot or the download action.",
+    "keyCharacteristics": [
+      "Ink canvas #111015 with layered surfaces #1a181f, #211e27, #2a262f.",
+      "One accent: orchid #a78bfa on dark, used for primary buttons, active indicators, focus rings, links and small icon marks.",
+      "Flat surfaces and hairlines; only overlays (lightbox, consent banner, window frame) carry a soft, offset black shadow.",
+      "Roboto (variable, self-hosted) for all UI and display text; Fira Code for commands, versions, counts and code-like labels.",
+      "Sentence-case, left-aligned headlines; no eyebrows or kickers above section headings.",
+      "Workbench details: mono metadata, 1px dividers, window title bars, terminal panel, square-ish corners."
+    ],
+    "rules": [
+      {
+        "name": "The Single Signal Rule",
+        "body": "Orchid marks action, current selection and focus; if everything is orchid, nothing is. Destructive or informational colors never decorate.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "Use the orchid accent #a78bfa only for action, selection, focus and small functional marks.",
+      "Keep cards flat with 1px #2d2a35 rules and 8px radius.",
+      "Use muted #a8a3b5 for all secondary copy (7.7:1 on canvas), never lighter gray.",
+      "Use Roboto 900 at 2.5–3.55rem with -0.03em tracking for the hero headline and Roboto 700 for section titles.",
+      "Use Fira Code only for commands, versions, counts, slugs and code.",
+      "Show the real app screenshots, labeled as a demo repository.",
+      "Use authored stroke icons (1.6px stroke) from Glyphs.tsx or the OS icons in Icons.tsx."
+    ],
+    "donts": [
+      "Don't use gradients, gradient text, glow blobs, blur decoration, shimmer, twinkling stars or animated background grids.",
+      "Don't use emoji as icons or decoration in headings, buttons or labels.",
+      "Don't put a small uppercase kicker above a section heading.",
+      "Don't use pill-shaped buttons or radii above 12px.",
+      "Don't add fake testimonials, \"10x\" claims, customer logos or competitor comparisons without verified evidence.",
+      "Don't put donation before download or give it a filled primary button other than the PIX copy action.",
+      "Don't load fonts from Google Fonts or other third-party CDNs; fonts are self-hosted from public/fonts/."
+    ]
+  }
+}

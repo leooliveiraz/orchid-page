@@ -5,26 +5,36 @@ import Screenshots from "../components/Screenshots";
 import Comparison from "../components/Comparison";
 import Donation from "../components/Donation";
 import Download from "../components/Download";
+import { useDownloadLinks } from "../hooks/useDownloadLinks";
 
-const stats = [
-  { value: "10x", label: "Mais agilidade no seu fluxo Git" },
-  { value: "100%", label: "Gratuito para usar" },
-  { value: "0", label: "Comandos para decorar" },
-];
+function FactsStrip() {
+  const { links } = useDownloadLinks();
+  const facts = [
+    { label: "Plataformas", value: "Windows e Linux" },
+    { label: "Preço", value: "Grátis, sem conta" },
+    { label: "Rede", value: "Local-first, offline" },
+    { label: "Versão atual", value: links.version },
+  ];
 
-function StatsBar() {
   return (
-    <section data-analytics-section="stats" className="relative border-y border-white/10 bg-white/[0.02] py-12">
-      <div className="mx-auto grid max-w-6xl grid-cols-2 gap-8 px-6 lg:grid-cols-3 lg:px-8">
-        {stats.map((s) => (
-          <div key={s.label} className="text-center">
-            <p className="bg-gradient-to-r from-fuchsia-400 to-purple-400 bg-clip-text text-3xl font-extrabold text-transparent sm:text-4xl">
-              {s.value}
-            </p>
-            <p className="mt-2 text-xs font-medium leading-snug text-zinc-500 sm:text-sm">{s.label}</p>
+    <section
+      data-analytics-section="fatos"
+      aria-label="Resumo do produto"
+      className="border-b border-line"
+    >
+      <dl className="mx-auto grid w-full max-w-[1200px] grid-cols-2 gap-x-6 gap-y-6 px-5 py-8 sm:px-8 md:grid-cols-4 md:gap-0 md:py-7">
+        {facts.map((fact) => (
+          <div
+            key={fact.label}
+            className="md:border-l md:border-line md:px-6 md:first:border-l-0 md:first:pl-0 md:last:pr-0"
+          >
+            <dt className="text-[11px] font-semibold uppercase tracking-[0.08em] text-muted">
+              {fact.label}
+            </dt>
+            <dd className="mt-1.5 text-base font-medium text-ink">{fact.value}</dd>
           </div>
         ))}
-      </div>
+      </dl>
     </section>
   );
 }
@@ -33,13 +43,13 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <StatsBar />
+      <FactsStrip />
       <Features />
       <Workflow />
       <Screenshots />
       <Comparison />
-      <Donation />
       <Download />
+      <Donation />
     </>
   );
 }

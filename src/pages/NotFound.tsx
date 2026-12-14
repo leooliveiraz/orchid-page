@@ -3,11 +3,15 @@ import Page from "../components/Page";
 
 export default function NotFound() {
   return (
-    <Page title="Página não encontrada" section="404" subtitle="O caminho que você tentou acessar não existe.">
+    <Page
+      title="Página não encontrada"
+      section="404"
+      subtitle="O caminho que você tentou acessar não existe."
+    >
       <Link
         to="/"
         data-analytics="notfound_home"
-        className="inline-flex rounded-full bg-gradient-to-r from-fuchsia-500 to-purple-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:brightness-110"
+        className="inline-flex h-11 items-center rounded-[6px] bg-accent px-5 text-sm font-medium !text-accent-ink !no-underline transition-colors hover:bg-accent-strong"
       >
         Voltar para o início
       </Link>
